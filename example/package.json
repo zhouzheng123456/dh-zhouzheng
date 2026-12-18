@@ -1,0 +1,19 @@
+{
+  "name": "dh-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@dh-zhouzheng/utils": "0.1.0",
+    "@dh-zhouzheng/file-view": "0.1.0",
+    "vue": "^3.5.0",
+    "lucide-vue-next": "^0.468.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "@vitejs/plugin-vue": "^6.0.0"
+  }
+}
