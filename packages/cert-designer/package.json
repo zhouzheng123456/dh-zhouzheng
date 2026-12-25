@@ -1,6 +1,6 @@
 {
   "name": "@dh-zhouzheng/cert-designer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "证书设计器：文字/图片渲染与位置编辑，预览/编辑双模式，任意容器等比缩放，模板 JSON 数据化",
   "type": "module",
   "exports": {
@@ -11,11 +11,11 @@
     },
     "./core": {
       "types": "./src/core.d.ts",
-      "import": "./src/core.js"
+      "import": "./dist/core.js"
     },
     "./editor": {
       "types": "./src/editor.d.ts",
-      "import": "./src/editor.js"
+      "import": "./dist/editor.js"
     },
     "./vue": {
       "types": "./src/vue.d.ts",

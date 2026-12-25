@@ -17,7 +17,13 @@ def strip(src: str) -> str:
         lines.append(ln)
     return '\n'.join(lines)
 
-core = strip((root / 'src/core.js').read_text(encoding='utf-8'))
+# Vite moves optimized dependencies away from their original assets directory.
+core_module = inline_assets((root / 'src/core.js').read_text(encoding='utf-8'))
+if core_module.count('data:image/') != 6 or '../assets/' in core_module:
+    raise ValueError('Expected six embedded certificate images')
+(dist / 'core.js').write_text(core_module, encoding='utf-8')
+(dist / 'editor.js').write_bytes((root / 'src/editor.js').read_bytes())
+core = strip(core_module)
 editor = strip((root / 'src/editor.js').read_text(encoding='utf-8'))
 index = strip((root / 'src/index.js').read_text(encoding='utf-8'))
 vue = strip((root / 'src/vue.js').read_text(encoding='utf-8'))
@@ -36,7 +42,7 @@ banner = f'/* cert-designer {version} | 纯 JS 证书设计器，零依赖 */\n'
     '  typeof define === "function" && define.amd ? define(["exports"], factory) :\n'
     '  (global = global || self, factory(global.CertDesigner = {}));\n'
     '})(this, function (exports) {\n"use strict";\n'
-    + inline_assets(body)
+    + body
     + '\n' + '\n'.join(f'exports.{name.strip()} = {name.strip()};' for name in exports.split(','))
     + '\n});\n', encoding='utf-8')
 (dist / 'cert-designer.vue.esm.js').write_text(
