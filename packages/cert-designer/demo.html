@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>CertDesigner 证书设计器</h1>
-<p>editable=true 时预览左上角有「编辑模板」按钮，点击打开全屏弹框（左模板 + 中编辑 + 右 JSON）；editable=false 纯预览。预览默认按 480×683 等比缩放一屏显示。</p>
+<p>editable=true 时点击预览画布打开全屏弹框（左模板 + 中编辑 + 右 JSON）；editable=false 纯预览。预览默认按 480×683 等比缩放一屏显示。</p>
 <div>
   <button id="btnFetch">模拟接口拉数据</button>
   <button id="btnMode" class="secondary">切换到预览模式</button>
@@ -29,7 +29,7 @@
   <button id="btnReset" class="secondary">重置模板</button>
 </div>
 <div id="host" style="width:760px"><div id="app"></div></div>
-<div id="log">就绪。点预览左上角「编辑模板」打开全屏弹框：左模板画布拖拽、中间字段编辑、右侧 JSON 实时同步，保存后刷新预览。</div>
+<div id="log">就绪。点击预览画布打开全屏弹框：左模板画布拖拽、中间字段编辑、右侧 JSON 实时同步，保存后刷新预览。</div>
 <script type="module">
 import { createCertDesigner, DEFAULT_TEMPLATE } from './src/index.js';
 
@@ -78,7 +78,7 @@ document.getElementById('btnMode').onclick = (e) => {
   editable = !editable;
   e.target.textContent = editable ? '切换到预览模式' : '切换到编辑模式';
   mount(config);
-  log.textContent = editable ? 'editable=true：点预览左上角「编辑模板」打开全屏弹框。' : 'editable=false：纯预览，无按钮。';
+  log.textContent = editable ? 'editable=true：点击预览画布打开全屏弹框。' : 'editable=false：纯预览，无按钮。';
 };
 document.querySelectorAll('.size-btn').forEach(btn => {
   btn.onclick = () => {

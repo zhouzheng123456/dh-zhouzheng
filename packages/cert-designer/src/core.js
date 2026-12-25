@@ -91,8 +91,7 @@ export function createCertRenderer(container, opts = {}) {
   stage.className = 'cd-stage';
   stage.style.cssText =
     `position:relative;width:${TEMPLATE_WIDTH}px;height:${TEMPLATE_HEIGHT}px;` +
-    `background:${template.background || '#fff'};transform-origin:top left;overflow:hidden;` +
-    'font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;';
+    `background:${template.background || '#fff'};transform-origin:top left;overflow:hidden;`;
   const bgImg = document.createElement('img');
   bgImg.className = 'cd-background';
   bgImg.alt = '';

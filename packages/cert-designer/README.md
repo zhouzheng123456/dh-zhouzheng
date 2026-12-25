@@ -17,7 +17,7 @@ npm install @dh-zhouzheng/cert-designer
 
 | 入口 | 说明 | 依赖 |
 |---|---|---|
-| `@dh-zhouzheng/cert-designer` | 统一入口 `createCertDesigner`（预览 + 编辑按钮 + 全屏弹框） | 无 |
+| `@dh-zhouzheng/cert-designer` | 统一入口 `createCertDesigner`（点击预览画布编辑 + 全屏弹框） | 无 |
 | `@dh-zhouzheng/cert-designer/core` | 纯渲染 `createCertRenderer`，只展示时用，体积最小 | 无 |
 | `@dh-zhouzheng/cert-designer/editor` | 编辑层（网格、拖拽、字段面板、全屏弹框） | 无 |
 | `@dh-zhouzheng/cert-designer/vue` | Vue 3 组件包装 | 宿主项目的 Vue 3 |
@@ -34,7 +34,7 @@ npm install @dh-zhouzheng/cert-designer
   const designer = createCertDesigner(document.getElementById('cert'), {
     template,            // 模板 JSON，不传用默认模板
     data,                // 接口数据，按字段 bind 填充
-    editable: true,      // false = 纯预览；true = 证书左上角有「编辑模板」按钮
+    editable: true,      // false = 纯预览；true = 点击证书画布编辑模板
     onChange: (config) => console.log(config),
   });
 
@@ -51,7 +51,7 @@ npm install @dh-zhouzheng/cert-designer
 <template>
   <!-- 纯预览 -->
   <CertDesigner :template="tpl" :data="data" :editable="false" />
-  <!-- 预览 + 编辑按钮 -->
+  <!-- 点击预览画布编辑 -->
   <CertDesigner :template="tpl" :data="data" :editable="true" @change="onTemplateChange" />
 </template>
 
@@ -62,7 +62,7 @@ import { CertDesigner } from '@dh-zhouzheng/cert-designer/vue';
 
 ## 编辑弹框
 
-点证书左上角「编辑模板」打开全屏弹框，三栏布局：
+点击证书画布打开全屏弹框，三栏布局：
 
 - **左：模板画布**，等分网格（默认 48 等分、每格 10px，可选 12/24/48/96），拖拽字段吸附对齐，双击改字
 - **中：字段编辑**，一屏无滚动；字段两列列表点选，下方编辑选中字段（显隐、内容、x/y、宽高、字号、行高、颜色、对齐）

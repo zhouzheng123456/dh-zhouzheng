@@ -3,7 +3,7 @@
  * <CertDesigner :template="tpl" :data="data" :editable="false" />
  *   纯预览，放进任意宽度容器自动等比缩放。
  * <CertDesigner :template="tpl" :data="data" :editable="true" @change="saveTemplate" />
- *   预览左上角出现「编辑模板」按钮，点击打开全屏弹框：
+ *   点击预览画布打开全屏弹框：
  *   左模板画布 + 中字段编辑 + 右模板 JSON，保存后 emit change 并刷新预览。
  */
 import { defineComponent, h, onMounted, onBeforeUnmount, ref, watch } from 'vue';

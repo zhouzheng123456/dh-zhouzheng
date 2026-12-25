@@ -5,7 +5,7 @@ export * from './core.js';
 export * from './editor.js';
 
 export interface CertDesignerOptions extends CertRendererOptions {
-  /** false 纯预览；true 证书左上角有「编辑模板」按钮 */
+  /** false 纯预览；true 点击证书画布编辑模板 */
   editable?: boolean;
   grid?: CertGridOptions;
 }
