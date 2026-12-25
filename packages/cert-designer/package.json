@@ -1,6 +1,6 @@
 {
   "name": "@dh-zhouzheng/cert-designer",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "证书设计器：文字/图片渲染与位置编辑，预览/编辑双模式，任意容器等比缩放，模板 JSON 数据化",
   "type": "module",
   "exports": {

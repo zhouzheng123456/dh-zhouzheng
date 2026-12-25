@@ -40,7 +40,7 @@ export const DEFAULT_TEMPLATE = {
         { prefix: '评价等级：', value: '' },
       ] },
     { key: 'grade', label: '评价等级图片', bind: 'gradeUrl', type: 'image', value: 'builtin:grade', x: 203.8, y: 382.1, width: 42, height: 45, objectFit: 'contain' },
-    { key: 'desc', label: '报告说明', value: '本报告依据《信息技术数据质量评价指标》国家标准（GB/T36344-2018）、《数据产品质量评价技术规范》（QC9272-2023）的要求，客观验证其数据在准确性、完整性、一致性、规范性、时效性、可访问性等核心维度的可靠性。', x: 55.6, y: 454.6, width: 368.8, fontSize: 8, color: '#73767a', lineHeight: 1.7 },
+    { key: 'desc', bind: 'desc', label: '报告说明', value: ' 本报告依据《信息技术数据质量评价指标》国家标准（GB/T36344-2018）、《数据产品质量评价技术规范》（CQC9272-2023）的要求，客观验证其数据在准确性、完整性、一致性、规范性、时效性、可访问性等核心维度的可靠性。帮助企业识别数据管理漏洞，优化数据治理流程，降低决策风险与合规成本，支撑数据驱动决策，赋能高价值数据资产释放，增强企业数字化竞争力！ ', x: 55.6, y: 436.6, width: 368.8, fontSize: 8, color: '#73767a', lineHeight: 1.7 },
     { key: 'evaluatorLabel', label: '评价师标签', value: '评价师：', x: 55.6, y: 518.8, width: 84.6, fontSize: 9, color: '#303133' },
     { key: 'evaluator', label: '评价师签名图片', bind: 'evaluatorSignUrl', type: 'image', value: 'builtin:evaluator', x: 55.6, y: 532, width: 68.8, height: 36, objectFit: 'contain' },
     { key: 'reviewerLabel', label: '审核标签', value: '审核：', x: 176.5, y: 518.8, width: 84.6, fontSize: 9, color: '#303133' },
@@ -64,9 +64,12 @@ export function migrateTemplate(template) {
   delete t.width; // 坐标系固定 480×683，模板 JSON 不带尺寸
   delete t.height;
   t.fields = Array.isArray(t.fields) ? t.fields : [];
-  // 兼容旧版保存的标题，保留用户指定的绑定及显式空绑定。
-  const title = t.fields.find(f => f?.key === 'title');
-  if (title && !('bind' in title)) title.bind = 'title';
+  // 兼容旧模板，保留用户指定的绑定及显式空绑定。
+  for (const field of t.fields) {
+    if ((field?.key === 'title' || field?.key === 'desc') && !('bind' in field)) {
+      field.bind = field.key;
+    }
+  }
   return t;
 }
 

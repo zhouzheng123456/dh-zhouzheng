@@ -30,6 +30,11 @@ test('Vue 预览支持默认、首次传入及异步替换标题', async () => {
     data.value = { title: '数据产品质量评价报告' };
     await nextTick();
     assert.ok(document.body.textContent.includes(data.value.title));
+    assert.ok(field('desc').textContent.includes('CQC9272-2023'));
+    assert.ok(field('desc').textContent.includes('增强企业数字化竞争力！'));
+    data.value = { desc: '自定义报告说明' };
+    await nextTick();
+    assert.equal(field('desc').textContent, '自定义报告说明');
     app.unmount();
   }
   const editable = ref(false);

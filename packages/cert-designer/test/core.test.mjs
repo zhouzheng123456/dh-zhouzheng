@@ -2,6 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert';
 import { migrateTemplate, fieldText, isFieldVisible, DEFAULT_TEMPLATE } from '../src/core.js';
 
+test('旧模板补齐报告说明绑定，保留自定义配置', () => {
+  const fields = [{ key: 'desc', value: '旧说明' }, { key: 'desc', bind: 'notes' }];
+  assert.deepEqual(migrateTemplate({ fields }).fields, [{ ...fields[0], bind: 'desc' }, fields[1]]);
+});
+
 test('默认和旧模板支持 title，保留自定义绑定', () => {
   assert.equal(DEFAULT_TEMPLATE.fields.find(f => f.key === 'title').bind, 'title');
   const old = { fields: [{ key: 'title', value: '原始标题' }] };
