@@ -30,3 +30,9 @@ test('默认模板只含示例数据，不带真实客户信息', () => {
   assert.ok(text.includes('武汉示例数据科技有限公司'));
   assert.ok(text.includes('90000000MA0000000X')); // 示例信用代码占位
 });
+
+test('默认底图和五个图片字段使用内置资源', () => {
+  assert.equal(DEFAULT_TEMPLATE.backgroundImage, 'builtin:background');
+  assert.deepEqual(DEFAULT_TEMPLATE.fields.filter(f => f.type === 'image').map(f => f.value),
+    ['builtin:grade', 'builtin:evaluator', 'builtin:reviewer', 'builtin:seal', 'builtin:logo']);
+});

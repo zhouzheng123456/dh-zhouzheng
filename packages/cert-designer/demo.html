@@ -45,14 +45,6 @@ function mount(template) {
   designer = createCertDesigner(document.getElementById('app'), {
     template: tpl,
     editable,
-    data: {
-      backgroundUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><rect x="6" y="6" width="468" height="671" fill="white" stroke="royalblue" stroke-width="3"/></svg>'),
-      gradeUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
-      evaluatorSignUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
-      reviewerSignUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
-      logoUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
-      sealUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
-    },
   });
 }
 mount();
@@ -70,22 +62,16 @@ async function fetchCertData() {
     algorithm: 'sha-256',
     chainHash: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcd',
     chainTime: '2026-12-24 17:30:00',
-    gradeUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
-    evaluatorSignUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
-    reviewerSignUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
     issuer: '武汉示例数据科技有限公司',
     issueDate: '2026年12月24日',
     validUntil: '2027年12月23日',
-    backgroundUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><rect x="6" y="6" width="468" height="671" fill="white" stroke="royalblue" stroke-width="3"/></svg>'),
-    logoUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
-    sealUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
   };
 }
 
 document.getElementById('btnFetch').onclick = async () => {
   log.textContent = '接口拉取中…';
   designer.setData(await fetchCertData());
-  log.textContent = '接口数据已填充（文字 + 背景/等级/签名/Logo 图片按 bind 映射）。';
+  log.textContent = '接口数据已填充（文字已更新，保留模板图片）。';
 };
 document.getElementById('btnMode').onclick = (e) => {
   const config = designer.getConfig();

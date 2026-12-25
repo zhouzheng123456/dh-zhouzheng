@@ -9,10 +9,20 @@ export const SCHEMA_VERSION = 1;
 export const TEMPLATE_WIDTH = 480;
 export const TEMPLATE_HEIGHT = 683;
 
+const builtInImages = new Map([
+  ['builtin:background', new URL('../assets/pingjia-bg.jpg', import.meta.url).href],
+  ['builtin:grade', new URL('../assets/gradeA.png', import.meta.url).href],
+  ['builtin:evaluator', new URL('../assets/sign01.png', import.meta.url).href],
+  ['builtin:reviewer', new URL('../assets/sign03.png', import.meta.url).href],
+  ['builtin:seal', new URL('../assets/seal.png', import.meta.url).href],
+  ['builtin:logo', new URL('../assets/donghu-logo.png', import.meta.url).href],
+]);
+function imageUrl(value) { return builtInImages.get(value) || value || ''; }
+
 export const DEFAULT_TEMPLATE = {
   schemaVersion: 1,
   background: '#fff',
-  backgroundImage: '', // 证书底图 URL，设置后替代 CSS 边框/水纹
+  backgroundImage: 'builtin:background', // 证书底图 URL，设置后替代 CSS 边框/水纹
   fields: [
     { key: 'title', label: '证书标题', value: '示例数据质量评价报告', x: 58.6, y: 71.4, width: 362.8, fontSize: 27, color: '#0b4f9e', align: 'center', weight: 700 },
     { key: 'company', label: '企业名称', bind: 'companyName', value: '武汉示例数据科技有限公司', x: 58.6, y: 123.9, width: 362.8, fontSize: 16, color: '#222', align: 'center', weight: 600 },
@@ -29,19 +39,19 @@ export const DEFAULT_TEMPLATE = {
         { prefix: '上链时间：', bind: 'chainTime', value: '2026-12-24 17:30:00' },
         { prefix: '评价等级：', value: '' },
       ] },
-    { key: 'grade', label: '评价等级图片', bind: 'gradeUrl', type: 'image', value: '', x: 203.8, y: 382.1, width: 72.5, height: 78, objectFit: 'contain' },
+    { key: 'grade', label: '评价等级图片', bind: 'gradeUrl', type: 'image', value: 'builtin:grade', x: 203.8, y: 382.1, width: 72.5, height: 78, objectFit: 'contain' },
     { key: 'desc', label: '报告说明', value: '本报告依据《信息技术数据质量评价指标》国家标准（GB/T36344-2018）、《数据产品质量评价技术规范》（QC9272-2023）的要求，客观验证其数据在准确性、完整性、一致性、规范性、时效性、可访问性等核心维度的可靠性。', x: 55.6, y: 454.6, width: 368.8, fontSize: 8, color: '#7a8494', lineHeight: 1.7 },
     { key: 'evaluatorLabel', label: '评价师标签', value: '评价师：', x: 55.6, y: 518.8, width: 84.6, fontSize: 9, color: '#333' },
-    { key: 'evaluator', label: '评价师签名图片', bind: 'evaluatorSignUrl', type: 'image', value: '', x: 55.6, y: 532, width: 90.6, height: 47.1, objectFit: 'contain' },
+    { key: 'evaluator', label: '评价师签名图片', bind: 'evaluatorSignUrl', type: 'image', value: 'builtin:evaluator', x: 55.6, y: 532, width: 90.6, height: 47.1, objectFit: 'contain' },
     { key: 'reviewerLabel', label: '审核标签', value: '审核：', x: 176.5, y: 518.8, width: 84.6, fontSize: 9, color: '#333' },
-    { key: 'reviewer', label: '审核签名图片', bind: 'reviewerSignUrl', type: 'image', value: '', x: 176.5, y: 532, width: 90.6, height: 47.1, objectFit: 'contain' },
+    { key: 'reviewer', label: '审核签名图片', bind: 'reviewerSignUrl', type: 'image', value: 'builtin:reviewer', x: 176.5, y: 532, width: 90.6, height: 47.1, objectFit: 'contain' },
     { key: 'issuerLabel', label: '签发单位标签', value: '签发单位：', x: 297.4, y: 518.8, width: 133, fontSize: 9, color: '#333' },
     { key: 'issuer', label: '签发单位', bind: 'issuer', value: '武汉示例数据科技有限公司', x: 297.4, y: 534.4, width: 157.1, fontSize: 9, color: '#333' },
     { key: 'issuerSub', label: '签发部门', value: '数据示例实验室', x: 297.4, y: 551.4, width: 133, fontSize: 9, color: '#333' },
-    { key: 'seal', label: '印章图片', bind: 'sealUrl', type: 'image', value: '', x: 314.4, y: 500.5, width: 90.6, height: 90.6, objectFit: 'contain', opacity: 0.9 },
+    { key: 'seal', label: '印章图片', bind: 'sealUrl', type: 'image', value: 'builtin:seal', x: 314.4, y: 500.5, width: 90.6, height: 90.6, objectFit: 'contain', opacity: 0.9 },
     { key: 'issueDate', label: '发证日期', bind: 'issueDate', prefix: '发证日期：', value: '2026年12月24日', x: 55.6, y: 587.6, width: 181.4, fontSize: 10, color: '#333' },
     { key: 'validUntil', label: '有效期至', bind: 'validUntil', prefix: '有效期至：', value: '2027年12月23日', x: 55.6, y: 610.6, width: 181.4, fontSize: 10, color: '#333' },
-    { key: 'logo', label: '品牌图片', bind: 'logoUrl', type: 'image', value: '', x: 297.4, y: 587.6, width: 133, height: 25.4, objectFit: 'contain' },
+    { key: 'logo', label: '品牌图片', bind: 'logoUrl', type: 'image', value: 'builtin:logo', x: 297.4, y: 587.6, width: 133, height: 25.4, objectFit: 'contain' },
   ],
 };
 
@@ -91,7 +101,7 @@ export function createCertRenderer(container, opts = {}) {
     '<div style="position:absolute;inset:26px;border:1px solid rgba(43,94,167,.45);border-radius:4px;pointer-events:none"></div>';
   stage.append(bgImg, deco);
   function renderBackground() {
-    const url = template.backgroundImage || '';
+    const url = imageUrl(template.backgroundImage);
     bgImg.style.display = url ? '' : 'none';
     deco.style.display = url ? 'none' : '';
     if (url && bgImg.getAttribute('src') !== url) bgImg.src = url;
@@ -157,7 +167,7 @@ export function createCertRenderer(container, opts = {}) {
       img.style.cssText =
         `width:100%;height:100%;object-fit:${f.objectFit || 'contain'};display:block;` +
         (f.borderRadius ? `border-radius:${f.borderRadius}px;` : '');
-      const src = f.value || '';
+      const src = imageUrl(f.value);
       if (img.getAttribute('src') !== src) img.src = src;
       el.style.visibility = src ? '' : 'hidden';
     } else if (el.contentEditable !== 'true') {
@@ -201,7 +211,7 @@ export function createCertRenderer(container, opts = {}) {
   if (opts.data) setData(opts.data);
 
   function setData(data) {
-    if (data && data.backgroundUrl) template.backgroundImage = data.backgroundUrl;
+    if (data && data.backgroundUrl !== undefined) template.backgroundImage = data.backgroundUrl;
     for (const f of template.fields) {
       if (f.bind && data && f.bind in data) f.value = data[f.bind];
       if (f.type === 'group' && data) {

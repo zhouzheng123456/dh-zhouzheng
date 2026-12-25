@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """构建 dist：ESM + UMD + Vue ESM（vue 外部依赖），零构建工具依赖。"""
-import pathlib, re
+import pathlib, re, json
+from inline_assets import inline_assets
 
 root = pathlib.Path(__file__).resolve().parent.parent
 dist = root / 'dist'
@@ -24,7 +25,8 @@ body = '\n'.join([core, editor, index])
 exports = ('SCHEMA_VERSION, TEMPLATE_WIDTH, TEMPLATE_HEIGHT, DEFAULT_TEMPLATE, '
            'migrateTemplate, fieldText, isFieldVisible, createCertRenderer, '
            'attachCertEditor, openCertEditorModal, createCertDesigner')
-banner = '/* cert-designer 0.1.0 | 纯 JS 证书设计器，零依赖 */\n'
+version = json.loads((root / 'package.json').read_text(encoding='utf-8'))['version']
+banner = f'/* cert-designer {version} | 纯 JS 证书设计器，零依赖 */\n'
 
 (dist / 'cert-designer.esm.js').write_text(
     banner + body + f'\nexport {{ {exports} }};\n', encoding='utf-8')
@@ -34,7 +36,7 @@ banner = '/* cert-designer 0.1.0 | 纯 JS 证书设计器，零依赖 */\n'
     '  typeof define === "function" && define.amd ? define(["exports"], factory) :\n'
     '  (global = global || self, factory(global.CertDesigner = {}));\n'
     '})(this, function (exports) {\n"use strict";\n'
-    + body
+    + inline_assets(body)
     + '\n' + '\n'.join(f'exports.{name.strip()} = {name.strip()};' for name in exports.split(','))
     + '\n});\n', encoding='utf-8')
 (dist / 'cert-designer.vue.esm.js').write_text(

@@ -93,7 +93,7 @@ import { CertDesigner } from '@dh-zhouzheng/cert-designer/vue';
 
 ## 数据填充
 
-`setData(data)` 按 `bind` 把接口数据填进字段；`data.backgroundUrl` 可覆盖背景图。图片地址（等级、公章、签名、Logo 等）都走 data 返回，模板里不写死。
+`setData(data)` 按 `bind` 把接口数据填进字段；`data.backgroundUrl` 可覆盖背景图。默认模板内置示例底图、等级、评价师签名、审核签名、印章和 Logo。可分别传入 `backgroundUrl`、`gradeUrl`、`evaluatorSignUrl`、`reviewerSignUrl`、`sealUrl`、`logoUrl` 覆盖，空字符串清除对应图。模板 JSON 用 `builtin:` 标识内置图片。ESM 请保留包内 assets 目录，UMD 和 CommonJS 已内嵌图片。
 
 ## 缩放
 

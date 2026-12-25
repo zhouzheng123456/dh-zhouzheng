@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.tgz
 example/.env*.local
+packages/cert-designer/tools/__pycache__/
+packages/cert-designer/demo-single.html
