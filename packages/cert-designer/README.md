@@ -80,7 +80,7 @@ import { CertDesigner } from '@dh-zhouzheng/cert-designer/vue';
       "x": 58.6, "y": 71.4, "width": 362.8, "fontSize": 27,
       "color": "#0b4f9e", "align": "center", "weight": 700 },
     { "key": "grade", "label": "评价等级图片", "type": "image", "bind": "gradeUrl",
-      "value": "", "x": 203.8, "y": 382.1, "width": 72.5, "height": 78, "objectFit": "contain" }
+      "value": "", "x": 203.8, "y": 382.1, "width": 42, "height": 45, "objectFit": "contain" }
   ]
 }
 ```
