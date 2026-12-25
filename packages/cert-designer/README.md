@@ -13,6 +13,8 @@ npm install @dh-zhouzheng/cert-designer
 
 ## 结构
 
+从 0.1.3 起，Vue 可通过 `<CertDesigner :data="{ title: '数据产品质量评价报告' }" />` 设置标题。初次未传 title 时显示模板标题，后续更新其他字段时保留当前标题。
+
 | 入口 | 说明 | 依赖 |
 |---|---|---|
 | `@dh-zhouzheng/cert-designer` | 统一入口 `createCertDesigner`（预览 + 编辑按钮 + 全屏弹框） | 无 |

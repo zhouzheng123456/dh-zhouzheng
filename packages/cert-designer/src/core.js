@@ -24,7 +24,7 @@ export const DEFAULT_TEMPLATE = {
   background: '#fff',
   backgroundImage: 'builtin:background', // 证书底图 URL，设置后替代 CSS 边框/水纹
   fields: [
-    { key: 'title', label: '证书标题', value: '示例数据质量评价报告', x: 58.6, y: 71.4, width: 362.8, fontSize: 27, color: '#0b4f9e', align: 'center', weight: 700 },
+    { key: 'title', bind: 'title', label: '证书标题', value: '示例数据质量评价报告', x: 58.6, y: 71.4, width: 362.8, fontSize: 27, color: '#0b4f9e', align: 'center', weight: 700 },
     { key: 'company', label: '企业名称', bind: 'companyName', value: '武汉示例数据科技有限公司', x: 58.6, y: 123.9, width: 362.8, fontSize: 16, color: '#222', align: 'center', weight: 600 },
     { key: 'creditCode', label: '统一社会信用代码', bind: 'creditCode', prefix: '统一社会信用代码：', value: '90000000MA0000000X', x: 119.1, y: 149.9, width: 241.9, fontSize: 9, color: '#8a94a6', align: 'center' },
     { key: 'infoBlock', label: '报告信息块', type: 'group', x: 55.6, y: 192.2, width: 368.8, fontSize: 10, color: '#333', lineHeight: 1.9,
@@ -64,6 +64,9 @@ export function migrateTemplate(template) {
   delete t.width; // 坐标系固定 480×683，模板 JSON 不带尺寸
   delete t.height;
   t.fields = Array.isArray(t.fields) ? t.fields : [];
+  // 兼容旧版保存的标题，保留用户指定的绑定及显式空绑定。
+  const title = t.fields.find(f => f?.key === 'title');
+  if (title && !('bind' in title)) title.bind = 'title';
   return t;
 }
 

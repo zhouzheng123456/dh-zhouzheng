@@ -2,6 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert';
 import { migrateTemplate, fieldText, isFieldVisible, DEFAULT_TEMPLATE } from '../src/core.js';
 
+test('默认和旧模板支持 title，保留自定义绑定', () => {
+  assert.equal(DEFAULT_TEMPLATE.fields.find(f => f.key === 'title').bind, 'title');
+  const old = { fields: [{ key: 'title', value: '原始标题' }] };
+  assert.deepEqual(migrateTemplate(old).fields[0], { ...old.fields[0], bind: 'title' });
+  assert.equal(old.fields[0].bind, undefined);
+  for (const bind of ['reportTitle', '']) {
+    assert.equal(migrateTemplate({ fields: [{ key: 'title', bind }] }).fields[0].bind, bind);
+  }
+});
+
 test('migrateTemplate 补 schemaVersion 与尺寸', () => {
   const t = migrateTemplate({ fields: [] });
   assert.equal(t.schemaVersion, 1);
