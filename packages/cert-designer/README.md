@@ -1,0 +1,122 @@
+# CertDesigner 证书设计器
+
+把文字和图片数据按模板渲染成证书页面，字段位置可编辑。不含 DOM 转图片功能，需要下载图片时由使用方在外层套截图库。
+
+- 坐标系固定 **480×683**（背景图 3840×5464 的 1/8），坐标和字号都是 UI 像素口径
+- 模板 JSON 不带 width/height；预览默认按 480×683 等比缩放、一屏显示
+- 主色 `#1338f4`，白底；字段说明标签色 `#94a3b8`
+- 组件只做展示：模板最终配置在应用系统中，编辑后点「复制 JSON」拿去配置
+
+```sh
+npm install @dh-zhouzheng/cert-designer
+```
+
+## 结构
+
+| 入口 | 说明 | 依赖 |
+|---|---|---|
+| `@dh-zhouzheng/cert-designer` | 统一入口 `createCertDesigner`（预览 + 编辑按钮 + 全屏弹框） | 无 |
+| `@dh-zhouzheng/cert-designer/core` | 纯渲染 `createCertRenderer`，只展示时用，体积最小 | 无 |
+| `@dh-zhouzheng/cert-designer/editor` | 编辑层（网格、拖拽、字段面板、全屏弹框） | 无 |
+| `@dh-zhouzheng/cert-designer/vue` | Vue 3 组件包装 | 宿主项目的 Vue 3 |
+
+核心是纯 JS，零框架依赖。Vue 是可选的 peer dependency：只有 `@dh-zhouzheng/cert-designer/vue` 这个入口文件里 `import { defineComponent } from 'vue'`，用它时由宿主项目提供 Vue 3；纯 JS 使用完全不需要装 Vue。
+
+## 纯 JS 接入
+
+```html
+<div id="cert"></div>
+<script type="module">
+  import { createCertDesigner } from '@dh-zhouzheng/cert-designer';
+
+  const designer = createCertDesigner(document.getElementById('cert'), {
+    template,            // 模板 JSON，不传用默认模板
+    data,                // 接口数据，按字段 bind 填充
+    editable: true,      // false = 纯预览；true = 证书左上角有「编辑模板」按钮
+    onChange: (config) => console.log(config),
+  });
+
+  designer.setData(newData);   // 接口数据更新
+  designer.getConfig();        // 当前模板 JSON
+  designer.openEditor();       // 代码打开编辑弹框
+  designer.destroy();          // 页面卸载时清理
+</script>
+```
+
+## Vue 接入
+
+```vue
+<template>
+  <!-- 纯预览 -->
+  <CertDesigner :template="tpl" :data="data" :editable="false" />
+  <!-- 预览 + 编辑按钮 -->
+  <CertDesigner :template="tpl" :data="data" :editable="true" @change="onTemplateChange" />
+</template>
+
+<script setup>
+import { CertDesigner } from '@dh-zhouzheng/cert-designer/vue';
+</script>
+```
+
+## 编辑弹框
+
+点证书左上角「编辑模板」打开全屏弹框，三栏布局：
+
+- **左：模板画布**，等分网格（默认 48 等分、每格 10px，可选 12/24/48/96），拖拽字段吸附对齐，双击改字
+- **中：字段编辑**，一屏无滚动；字段两列列表点选，下方编辑选中字段（显隐、内容、x/y、宽高、字号、行高、颜色、对齐）
+- **右：模板 JSON**，实时同步；点「复制 JSON」复制到剪贴板，去应用系统粘贴配置。没有保存按钮，关闭弹框时回调最新模板并刷新预览
+
+## 模板格式
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "background": "#fff",
+  "backgroundImage": "https://…/bg.png",   // 证书底图，设置后铺满整页
+  "fields": [
+    { "key": "title", "label": "证书标题", "value": "示例数据质量评价报告",
+      "x": 58.6, "y": 71.4, "width": 362.8, "fontSize": 27,
+      "color": "#0b4f9e", "align": "center", "weight": 700 },
+    { "key": "grade", "label": "评价等级图片", "type": "image", "bind": "gradeUrl",
+      "value": "", "x": 203.8, "y": 382.1, "width": 72.5, "height": 78, "objectFit": "contain" }
+  ]
+}
+```
+
+字段类型：
+
+- **文本**（默认）：`value` 内容，`bind` 接口字段名，`prefix`/`suffix` 前后缀
+- **图片** `type: "image"`：`value`/`bind` 为图片 URL，`width`/`height`/`objectFit`/`opacity`/`borderRadius`；无图自动隐藏
+- **信息块** `type: "group"`：多行作为一个整体定位拖拽，`lines` 每行 `{ prefix, bind, value }`；字号统一，行高只控制行间间距，值换行悬挂缩进（从值的位置开始换）
+
+显隐三种：`visible: false` 手动隐藏、`hideWhenEmpty: true` 空值自动隐藏、`visibleWhen: "data.xxx > 0"` 按数据条件。
+
+## 数据填充
+
+`setData(data)` 按 `bind` 把接口数据填进字段；`data.backgroundUrl` 可覆盖背景图。图片地址（等级、公章、签名、Logo 等）都走 data 返回，模板里不写死。
+
+## 缩放
+
+预览按 480×683 比例等比缩放，同时受容器宽度和视口可用高度约束，整张证书一屏放下。`maxWidth`/`maxHeight` 可改上限，`fitViewport: false`（Vue 为 `:fit-screen="false"`）关一屏约束。
+
+## 演示
+
+在源码目录执行 `python tools/build-single.py` 后双击 `demo-single.html` 查看示例。
+
+## 构建产物
+
+`npm run build`（`tools/build-dist.py`，零构建工具依赖）生成 dist：
+
+| 文件 | 用途 |
+|---|---|
+| `dist/cert-designer.esm.js` | ESM，现代构建工具默认入口 |
+| `dist/cert-designer.umd.js` | UMD，老项目 / script 标签直接引，全局变量 `CertDesigner` |
+| `dist/cert-designer.vue.esm.js` | Vue 组件 bundle，vue 为外部依赖由宿主提供 |
+
+```html
+<!-- script 标签用法 -->
+<script src="cert-designer.umd.js"></script>
+<script>
+  CertDesigner.createCertDesigner(document.getElementById('cert'), { data, editable: true });
+</script>
+```

@@ -1,5 +1,7 @@
 # @dh-zhouzheng
 
+- [证书设计器](packages/cert-designer/README.md)（构建需要 Python 3，命令为 `python`）
+
 - [Vue 3 文件预览](packages/file-view/README.md)
 - [通用工具](packages/utils/README.md)
 - [Vue 交互示例](example/)

@@ -1,0 +1,58 @@
+{
+  "name": "@dh-zhouzheng/cert-designer",
+  "version": "0.1.0",
+  "description": "证书设计器：文字/图片渲染与位置编辑，预览/编辑双模式，任意容器等比缩放，模板 JSON 数据化",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./dist/cert-designer.esm.js",
+      "require": "./dist/cert-designer.cjs"
+    },
+    "./core": {
+      "types": "./src/core.d.ts",
+      "import": "./src/core.js"
+    },
+    "./editor": {
+      "types": "./src/editor.d.ts",
+      "import": "./src/editor.js"
+    },
+    "./vue": {
+      "types": "./src/vue.d.ts",
+      "import": "./dist/cert-designer.vue.esm.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "main": "./dist/cert-designer.cjs",
+  "module": "./dist/cert-designer.esm.js",
+  "unpkg": "./dist/cert-designer.umd.js",
+  "types": "./src/index.d.ts",
+  "scripts": {
+    "build": "python tools/build-dist.py",
+    "test": "node --test test/core.test.mjs",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhouzheng123456/dh-zhouzheng.git",
+    "directory": "packages/cert-designer"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  }
+}

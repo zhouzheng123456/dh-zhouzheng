@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>CertDesigner 证书设计器演示</title>
+<style>
+  body { margin:0; padding:20px; background:#fff; color:#1e293b; font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  p { color:#94a3b8; font-size:13px; margin:0 0 14px; }
+  button { background:#1338f4; color:#fff; border:0; border-radius:8px; padding:9px 16px; font-size:14px; cursor:pointer; margin:0 8px 14px 0; }
+  button.secondary { background:#fff; color:#334155; border:1px solid #cbd5e1; }
+  button.active { background:#0ea5e9; }
+  #host { background:#1e293b; border:1px dashed #475569; border-radius:10px; padding:12px; transition:width .3s; }
+  #log { background:#f8fafc; border:1px solid #e2e8f0; color:#475569; border-radius:8px; padding:10px 12px; font-size:12px; white-space:pre-wrap; margin-top:14px; max-width:1100px; }
+</style>
+</head>
+<body>
+<h1>CertDesigner 证书设计器</h1>
+<p>editable=true 时预览左上角有「编辑模板」按钮，点击打开全屏弹框（左模板 + 中编辑 + 右 JSON）；editable=false 纯预览。预览默认按 480×683 等比缩放一屏显示。</p>
+<div>
+  <button id="btnFetch">模拟接口拉数据</button>
+  <button id="btnMode" class="secondary">切换到预览模式</button>
+  <button class="secondary size-btn" data-w="420">容器 420px</button>
+  <button class="secondary size-btn active" data-w="760">容器 760px</button>
+  <button class="secondary size-btn" data-w="1100">容器 1100px</button>
+  <button id="btnConfig" class="secondary">导出模板 JSON</button>
+  <button id="btnImport" class="secondary">导入模板 JSON</button>
+  <input id="fileImport" type="file" accept="application/json" hidden>
+  <button id="btnReset" class="secondary">重置模板</button>
+</div>
+<div id="host" style="width:760px"><div id="app"></div></div>
+<div id="log">就绪。点预览左上角「编辑模板」打开全屏弹框：左模板画布拖拽、中间字段编辑、右侧 JSON 实时同步，保存后刷新预览。</div>
+<script type="module">
+import { createCertDesigner, DEFAULT_TEMPLATE } from './src/index.js';
+
+const log = document.getElementById('log');
+const host = document.getElementById('host');
+let editable = true;
+let designer = null;
+
+
+function mount(template) {
+  designer?.destroy();
+  const tpl = template ? JSON.parse(JSON.stringify(template)) : undefined;
+  designer = createCertDesigner(document.getElementById('app'), {
+    template: tpl,
+    editable,
+    data: {
+      backgroundUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><rect x="6" y="6" width="468" height="671" fill="white" stroke="royalblue" stroke-width="3"/></svg>'),
+      gradeUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+      evaluatorSignUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+      reviewerSignUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+      logoUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+      sealUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+    },
+  });
+}
+mount();
+
+async function fetchCertData() {
+  await new Promise(r => setTimeout(r, 400));
+  return {
+    companyName: '武汉示例数据科技有限公司',
+    creditCode: '90000000MA0000000X',
+    reportNo: 'DMMSJ202612240001',
+    subject: '武汉示例数据科技有限公司',
+    address: '湖北省武汉市东湖高新区示例路1号',
+    objectName: '示例全要素数据集',
+    dataScale: '1,234,567条（约320MB）',
+    algorithm: 'sha-256',
+    chainHash: '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcd',
+    chainTime: '2026-12-24 17:30:00',
+    gradeUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+    evaluatorSignUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+    reviewerSignUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+    issuer: '武汉示例数据科技有限公司',
+    issueDate: '2026年12月24日',
+    validUntil: '2027年12月23日',
+    backgroundUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><rect x="6" y="6" width="468" height="671" fill="white" stroke="royalblue" stroke-width="3"/></svg>'),
+    logoUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+    sealUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 683"><text x="240" y="390" font-size="130" text-anchor="middle" fill="royalblue">DEMO</text></svg>'),
+  };
+}
+
+document.getElementById('btnFetch').onclick = async () => {
+  log.textContent = '接口拉取中…';
+  designer.setData(await fetchCertData());
+  log.textContent = '接口数据已填充（文字 + 背景/等级/签名/Logo 图片按 bind 映射）。';
+};
+document.getElementById('btnMode').onclick = (e) => {
+  const config = designer.getConfig();
+  editable = !editable;
+  e.target.textContent = editable ? '切换到预览模式' : '切换到编辑模式';
+  mount(config);
+  log.textContent = editable ? 'editable=true：点预览左上角「编辑模板」打开全屏弹框。' : 'editable=false：纯预览，无按钮。';
+};
+document.querySelectorAll('.size-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    host.style.width = btn.dataset.w + 'px';
+    log.textContent = `容器宽度 ${btn.dataset.w}px，预览按 480×683 上限等比缩放（容器更窄时跟随容器）。`;
+  };
+});
+document.getElementById('btnConfig').onclick = () => {
+  const blob = new Blob([JSON.stringify(designer.getConfig(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cert-template.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+const fileImport = document.getElementById('fileImport');
+document.getElementById('btnImport').onclick = () => fileImport.click();
+fileImport.onchange = async () => {
+  const file = fileImport.files[0];
+  if (!file) return;
+  designer.setConfig(JSON.parse(await file.text()));
+  log.textContent = '模板 JSON 已导入。';
+};
+document.getElementById('btnReset').onclick = () => {
+  mount(DEFAULT_TEMPLATE);
+  log.textContent = '模板已重置。';
+};
+</script>
+</body>
+</html>

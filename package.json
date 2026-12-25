@@ -5,8 +5,8 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "tsc -p packages/utils && tsc -p packages/file-view",
-    "test": "npm run build && node --test test.mjs"
+    "build": "tsc -p packages/utils && tsc -p packages/file-view && npm run build -w packages/cert-designer",
+    "test": "npm run build && node --test test.mjs && npm test -w packages/cert-designer"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
