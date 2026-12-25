@@ -103,17 +103,19 @@ import { CertDesigner } from '@dh-zhouzheng/cert-designer/vue';
 
 ## 演示
 
-在源码目录执行 `python tools/build-single.py` 后双击 `demo-single.html` 查看示例。
+在 `packages/cert-designer` 目录执行 `npm run build:demo` 后双击 `demo-single.html` 查看离线示例。
 
 ## 构建产物
 
-`npm run build`（`tools/build-dist.py`，零构建工具依赖）生成 dist：
+运行 `npm run build` 生成以下文件。构建脚本只使用 Node.js 内置模块。
 
 | 文件 | 用途 |
 |---|---|
 | `dist/cert-designer.esm.js` | ESM，现代构建工具默认入口 |
 | `dist/cert-designer.umd.js` | UMD，老项目 / script 标签直接引，全局变量 `CertDesigner` |
 | `dist/cert-designer.vue.esm.js` | Vue 组件 bundle，vue 为外部依赖由宿主提供 |
+| `dist/cert-designer.cjs` | CommonJS 入口 |
+| `dist/core.js`、`dist/editor.js` | 独立渲染和编辑入口 |
 
 ```html
 <!-- script 标签用法 -->

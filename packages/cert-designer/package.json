@@ -35,7 +35,8 @@
   "unpkg": "./dist/cert-designer.umd.js",
   "types": "./src/index.d.ts",
   "scripts": {
-    "build": "python tools/build-dist.py",
+    "build": "node tools/build.mjs",
+    "build:demo": "node tools/build.mjs --demo",
     "test": "node --test test/core.test.mjs test/title.test.mjs",
     "prepack": "npm run build"
   },

@@ -1,7 +1,6 @@
 # @dh-zhouzheng
 
-- [证书设计器](packages/cert-designer/README.md)（构建需要 Python 3，命令为 `python`）
-
+- [证书设计器](packages/cert-designer/README.md)
 - [Vue 3 文件预览](packages/file-view/README.md)
 - [通用工具](packages/utils/README.md)
 - [Vue 交互示例](example/)
@@ -21,5 +20,6 @@ npm run dev
 
 ## 开发组件和工具
 
-使用 Node.js 22，在根目录执行 `npm ci` 和 `npm test`，构建两个 ESM 包及类型声明并运行测试。
+使用 Node.js 22，在仓库根目录执行 `npm ci` 安装依赖。运行 `npm run build` 构建三个包，或运行 `npm test` 构建并测试。
+运行 `npm run build:demo -w packages/cert-designer` 生成可离线打开的证书设计器示例。
 发布时先发布 utils，再发布 file-view。
