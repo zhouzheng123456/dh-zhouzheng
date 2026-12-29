@@ -1,0 +1,57 @@
+{
+  "name": "@dh-zhouzheng/map3d",
+  "version": "0.1.0",
+  "description": "Zero-extra-dependency Vue 3 + Three.js 3D Map component with multi-level drill-down, built-in themes, heatmap, 3D bars, ripples, flylines, and UnrealBloomPass",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.umd.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "keywords": [
+    "vue3",
+    "threejs",
+    "map3d",
+    "geojson",
+    "datav",
+    "visualization",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhouzheng123456/dh-zhouzheng.git",
+    "directory": "packages/map3d"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.umd.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "peerDependencies": {
+    "three": ">=0.160.0",
+    "vue": "^3.3.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "type-check": "vue-tsc --noEmit",
+    "release:dry": "npm publish --dry-run"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "three": "^0.170.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vite-plugin-dts": "^4.3.0",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.1.10"
+  }
+}
