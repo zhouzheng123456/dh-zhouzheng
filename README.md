@@ -3,6 +3,7 @@
 - [证书设计器](packages/cert-designer/README.md)
 - [Vue 3 文件预览](packages/file-view/README.md)
 - [通用工具](packages/utils/README.md)
+- [行为验证码](packages/captcha/README.md)
 - [Vue 交互示例](example/)
 
 ## 运行示例
@@ -20,6 +21,6 @@ npm run dev
 
 ## 开发组件和工具
 
-使用 Node.js 22，在仓库根目录执行 `npm ci` 安装依赖。运行 `npm run build` 构建三个包，或运行 `npm test` 构建并测试。
+使用 Node.js 22，在仓库根目录执行 `npm ci` 安装依赖。运行 `npm run build` 构建基础包，或进入任意包目录执行其构建脚本。
 运行 `npm run build:demo -w packages/cert-designer` 生成可离线打开的证书设计器示例。
-发布时先发布 utils，再发布 file-view。
+发布时先发布 utils，再发布 file-view、cert-designer 和 captcha。
