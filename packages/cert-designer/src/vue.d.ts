@@ -22,4 +22,5 @@ export declare const CertDesigner: DefineComponent<
   {},
   { change: (config: CertTemplate) => void }
 >;
+export { CertDesigner as DhCertDesigner };
 export default CertDesigner;

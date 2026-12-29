@@ -78,6 +78,7 @@ function buildDist() {
     "attachCertEditor",
     "openCertEditorModal",
     "createCertDesigner",
+    "DhCreateCertDesigner",
   ];
   write(
     "dist/cert-designer.esm.js",
@@ -94,7 +95,7 @@ function buildDist() {
       body +
       "\n" +
       flatten(vue.replace(/\n$/, "")) +
-      "\nexport { CertDesigner };\nexport default CertDesigner;\n",
+      "\nexport { CertDesigner, DhCertDesigner };\nexport default DhCertDesigner;\n",
   );
   const umd =
     banner +

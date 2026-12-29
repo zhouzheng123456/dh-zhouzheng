@@ -54,4 +54,5 @@ export const CertDesigner = defineComponent({
   },
 });
 
-export default CertDesigner;
+export const DhCertDesigner = CertDesigner;
+export default DhCertDesigner;

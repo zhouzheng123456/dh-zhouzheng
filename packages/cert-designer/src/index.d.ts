@@ -15,3 +15,4 @@ export interface CertDesigner extends CertRenderer {
 }
 
 export declare function createCertDesigner(container: HTMLElement, opts?: CertDesignerOptions): CertDesigner;
+export { createCertDesigner as DhCreateCertDesigner };

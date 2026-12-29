@@ -31,9 +31,9 @@ npm install @dh-zhouzheng/cert-designer
 ```html
 <div id="cert"></div>
 <script type="module">
-  import { createCertDesigner } from '@dh-zhouzheng/cert-designer';
+  import { DhCreateCertDesigner } from '@dh-zhouzheng/cert-designer';
 
-  const designer = createCertDesigner(document.getElementById('cert'), {
+  const designer = DhCreateCertDesigner(document.getElementById('cert'), {
     template,            // 模板 JSON，不传用默认模板
     data,                // 接口数据，按字段 bind 填充
     editable: true,      // false = 纯预览；true = 点击证书画布编辑模板
@@ -52,15 +52,17 @@ npm install @dh-zhouzheng/cert-designer
 ```vue
 <template>
   <!-- 纯预览 -->
-  <CertDesigner :template="tpl" :data="data" :editable="false" />
+  <DhCertDesigner :template="tpl" :data="data" :editable="false" />
   <!-- 点击预览画布编辑 -->
-  <CertDesigner :template="tpl" :data="data" :editable="true" @change="onTemplateChange" />
+  <DhCertDesigner :template="tpl" :data="data" :editable="true" @change="onTemplateChange" />
 </template>
 
 <script setup>
-import { CertDesigner } from '@dh-zhouzheng/cert-designer/vue';
+import { DhCertDesigner } from '@dh-zhouzheng/cert-designer/vue';
 </script>
 ```
+
+原来的 `CertDesigner` 和 `createCertDesigner` 导出仍然可用。
 
 ## 编辑弹框
 

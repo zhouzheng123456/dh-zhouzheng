@@ -54,3 +54,5 @@ export function createCertDesigner(container, opts = {}) {
     },
   };
 }
+
+export const DhCreateCertDesigner = createCertDesigner;

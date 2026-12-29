@@ -185,6 +185,7 @@ export const FileView = defineComponent({
     };
   },
 });
+export { FileView as DhFileView };
 export default FileView;
 export { FileView as FilePreview };
 export type PreviewOptions = Pick<
@@ -239,3 +240,4 @@ export function openFilePreview(url: string, options: PreviewOptions = {}) {
   }
   return { close };
 }
+export { openFilePreview as DhOpenFilePreview };
