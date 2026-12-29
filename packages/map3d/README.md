@@ -5,8 +5,10 @@
 ## 安装
 
 ```bash
-pnpm add @dh-zhouzheng/map3d three
+npm install @dh-zhouzheng/map3d three
 ```
+
+宿主项目需要 Vue 3.3+。`three` 和 `vue` 为 peer dependencies。组件容器需要明确的宽高，项目需支持 WebGL。也可使用 `pnpm add @dh-zhouzheng/map3d three`。
 
 ## 快速上手（Vue 3 TS / JS 通用）
 
@@ -60,6 +62,25 @@ onMounted(async () => {
 </template>
 ```
 
+`fetchGeoJson` 默认请求阿里云 DataV 边界服务，需浏览器能够访问该服务。也可直接导入符合 GeoJSON FeatureCollection 格式的本地 Polygon 或 MultiPolygon 数据并传给 `geoJson`。请求失败会抛出异常，生产项目应处理错误。点击区域通过 `region-click` 回调获取区域信息，业务侧可加载下一级 GeoJSON 并更新 `geoJson`。
+
+## 属性和事件
+
+| 属性 | 说明 |
+|---|---|
+| `geoJson` | GeoJSON 数据，初始可为 `null` |
+| `regionData` | 区域业务数据，按 `adcode` 或 `name` 匹配 |
+| `markers` | 光柱或涟漪点位数组 |
+| `flyLines` | 飞线数组，起终点可用行政代码或经纬度 |
+| `theme` | `cyber-blue`、`emerald`、`amber`、`crimson` 或主题对象 |
+| `themeOverrides` | 局部覆盖主题颜色 |
+| `effects` | 辉光、纹理、底环、标签、透明背景等设置 |
+| `showTooltip` | 是否显示提示，默认 `true` |
+
+`region-click` 返回区域信息，`region-hover` 返回悬停信息或 `null`。`context-lost` 和 `context-restored` 分别通知 WebGL 上下文丢失和恢复。使用 `tooltip` 插槽的 `region`、`data` 作用域参数自定义提示内容。
+
+类型可通过 `import type { GeoJsonData, RegionDataItem, MapMarkerItem, MapFlyLineItem, Map3DEffects } from '@dh-zhouzheng/map3d'` 导入。组件依赖 Three.js 的 ES 模块时，优先使用 ESM 入口。
+
 ## 暴露方法（via `ref`）
 
 * `resetView(smooth?: boolean)`：平滑复位默认观察视角
@@ -70,8 +91,10 @@ onMounted(async () => {
 ## 放入 Monorepo 并发布
 
 ```bash
-pnpm install
-pnpm --filter @dh-zhouzheng/map3d build
-pnpm --filter @dh-zhouzheng/map3d type-check
-pnpm --filter @dh-zhouzheng/map3d publish --access public --no-git-checks
+npm install
+npm run type-check -w packages/map3d
+npm run build -w packages/map3d
+npm pack -w packages/map3d --dry-run
 ```
+
+确认版本和打包内容后，可在仓库根目录执行 `npm publish -w packages/map3d --access public --registry=https://registry.npmjs.org/`。
