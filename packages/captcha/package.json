@@ -1,0 +1,66 @@
+{
+  "name": "@dh-zhouzheng/captcha",
+  "version": "0.5.0",
+  "description": "Cross-platform modal slider (random shapes) & click-to-verify SVG captcha with customizable theme colors supporting Vue 3, Vue 2, uni-app H5, and uni-app Mini Program",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.umd.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "keywords": [
+    "captcha",
+    "slider-captcha",
+    "click-captcha",
+    "modal",
+    "vue3",
+    "vue2",
+    "uniapp",
+    "miniprogram",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhouzheng123456/dh-zhouzheng.git",
+    "directory": "packages/captcha"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "components",
+    "vue3",
+    "vue2",
+    "uni"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.umd.cjs"
+    },
+    "./vue3": {
+      "types": "./vue3/index.d.ts",
+      "default": "./components/vue3/CaptchaModal.vue"
+    },
+    "./vue2": {
+      "types": "./vue2/index.d.ts",
+      "default": "./components/vue2/CaptchaModal.vue"
+    },
+    "./uni": {
+      "types": "./uni/index.d.ts",
+      "default": "./components/uni/CaptchaModal.vue"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "type-check": "tsc --noEmit",
+    "release:dry": "npm publish --dry-run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vite-plugin-dts": "^4.3.0"
+  },
+  "homepage": "https://github.com/zhouzheng123456/dh-zhouzheng/tree/main/packages/captcha"
+}
